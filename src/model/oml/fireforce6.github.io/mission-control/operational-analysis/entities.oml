@@ -17,6 +17,7 @@ description <https://fireforce6.github.io/mission-control/operational-analysis/e
         ent:hasCapability capabilities:AITaskApproval
         ent:hasCapability capabilities:CriticalAlertDisplay
         ent:hasCapability capabilities:FireCloudIntegration
+        ent:hasCapability capabilities:MultispectralDataProcessing
     ]
 
     instance FireCloud : ent:Entity [

@@ -1,0 +1,34 @@
+COMMAND: oml reason -e -o D:\System_Engineering_OML\sierra-method-week2\coursework\evidence\week3\05a-functional-una/owl 
+oml.cmd : Inconsistency found in: fireforce6.github.io\mission-control\system-analysis\masses.ttl
+At D:\System_Engineering_OML\sierra-method-week2\coursework\run-week3.ps1:27 char:5
++     & $Oml reason -e -o "$folder/owl" @extra 2>&1 | Tee-Object -FileP ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Inconsistency f...ysis\masses.ttl:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Issue: Error (KB is inconsistent!): An individual contains a minCardinality restriction that is greater than a 
+maxCardinality restriction
+
+Highlight: component:mass allows only one value per subject, but components:BatteryCell1 has multiple component:mass 
+values.
+Evidence:
+  component:mass is a functional property, so each subject can have at most one component:mass value.
+  components:BatteryCell1 base:isContainedBy components:Battery, and base:isContainedBy is the inverse of 
+base:contains.
+  base:contains has domain base:Container, so this makes components:Battery a base:Container and explains why the 
+containment axioms appear in the proof.
+  components:BatteryCell1 already has component:mass masses:qty-4d56c25ff0e1bd3b.
+  components:BatteryCell1 also has component:mass masses:qty-4d56c15ff0e1bb88.
+
+Explanation:
+@prefix components: <https://fireforce6.github.io/mission-control/system-analysis/components#> .
+@prefix component: <https://www.modelware.io/sierra/component#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix masses: <https://fireforce6.github.io/mission-control/system-analysis/masses#> .
+
+components:BatteryCell1
+  component:mass masses:qty-4d56c15ff0e1bb88 , masses:qty-4d56c25ff0e1bd3b .
+
+component:mass a owl:FunctionalProperty .
+EXIT CODE: 1

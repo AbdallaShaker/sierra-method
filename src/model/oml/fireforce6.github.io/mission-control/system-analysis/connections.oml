@@ -1,22 +1,38 @@
 description <https://fireforce6.github.io/mission-control/system-analysis/connections#> as connections {
-
-	extends <https://fireforce6.github.io/mission-control/system-analysis/components#> as components
-
-	uses <https://www.modelware.io/sierra/component#> as component
+    extends <https://fireforce6.github.io/mission-control/system-analysis/components#> as components
+    uses <https://www.modelware.io/sierra/component#> as component
+    uses <http://purl.org/dc/elements/1.1/> as dc
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfschema
 
     ref instance components:FireSat [
         component:hasPort FireSat.Command_In
         component:hasPort FireSat.Telemetry_Out
     ]
-    instance FireSat.Command_In : component:Port [ component:direction "In" ]
-    instance FireSat.Telemetry_Out : component:Port [ component:direction "Out" ]
+
+    @rdfschema:label "FireSat.Command_In"
+    instance FireSat.Command_In : component:Port [
+        component:direction "In"
+    ]
+
+    @rdfschema:label "FireSat.Telemetry_Out"
+    instance FireSat.Telemetry_Out : component:Port [
+        component:direction "Out"
+    ]
 
     ref instance components:Payload [
         component:hasPort Payload.Data_Out
         component:hasPort Payload.Power_In
     ]
-    instance Payload.Data_Out : component:Port [ component:direction "Out" ]
-    instance Payload.Power_In : component:Port [ component:direction "In" ]
+
+    @rdfschema:label "Payload.Data_Out"
+    instance Payload.Data_Out : component:Port [
+        component:direction "Out"
+    ]
+
+    @rdfschema:label "Payload.Power_In"
+    instance Payload.Power_In : component:Port [
+        component:direction "In"
+    ]
 
     ref instance components:Platform [
         component:hasPort Platform.Data_In
@@ -24,21 +40,47 @@ description <https://fireforce6.github.io/mission-control/system-analysis/connec
         component:hasPort Platform.Power_Out
         component:hasPort Platform.Command_In
     ]
-    instance Platform.Data_In : component:Port [ component:direction "In" ]
-    instance Platform.Data_Out : component:Port [ component:direction "Out" ]
-    instance Platform.Power_Out : component:Port [ component:direction "Out" ]
-    instance Platform.Command_In : component:Port [ component:direction "In" ]
+
+    @rdfschema:label "Platform.Data_In"
+    instance Platform.Data_In : component:Port [
+        component:direction "In"
+    ]
+
+    @rdfschema:label "Platform.Data_Out"
+    instance Platform.Data_Out : component:Port [
+        component:direction "Out"
+    ]
+
+    @rdfschema:label "Platform.Power_Out"
+    instance Platform.Power_Out : component:Port [
+        component:direction "Out"
+    ]
+
+    @rdfschema:label "Platform.Command_In"
+    instance Platform.Command_In : component:Port [
+        component:direction "In"
+    ]
 
     ref instance components:PropulsionSegment [
         component:hasPort Propulsion.Command_In
         component:hasPort Propulsion.Power_In
     ]
-    instance Propulsion.Command_In : component:Port [ component:direction "In" ]
-    instance Propulsion.Power_In : component:Port [ component:direction "In" ]
 
-    instance TelemetrySignal : component:Signal []
-    instance CommandSignal : component:Signal []
-    instance ElectricalPower : component:Energy []
+    @rdfschema:label "Propulsion.Command_In"
+    instance Propulsion.Command_In : component:Port [
+        component:direction "In"
+    ]
+
+    @rdfschema:label "Propulsion.Power_In"
+    instance Propulsion.Power_In : component:Port [
+        component:direction "In"
+    ]
+
+    instance TelemetrySignal : component:Signal
+
+    instance CommandSignal : component:Signal
+
+    instance ElectricalPower : component:Energy
 
     relation instance Conn_FireSatCmd_to_Platform : component:Connection [
         from FireSat.Command_In
@@ -70,4 +112,116 @@ description <https://fireforce6.github.io/mission-control/system-analysis/connec
         component:transfers TelemetrySignal
     ]
 
+    ref instance components:MultispectralCamera [
+        component:hasPort MultispectralCamera.Power_In
+        component:hasPort MultispectralCamera.Command_In
+        component:hasPort MultispectralCamera.Data_Out
+    ]
+
+    @dc:description "Electrical power input."
+    @rdfschema:label "MultispectralCamera.Power_In"
+    instance MultispectralCamera.Power_In : component:Port [
+        component:direction "In"
+    ]
+
+    @dc:description "Acquisition command input."
+    @rdfschema:label "MultispectralCamera.Command_In"
+    instance MultispectralCamera.Command_In : component:Port [
+        component:direction "In"
+    ]
+
+    @dc:description "Multispectral image output."
+    @rdfschema:label "MultispectralCamera.Data_Out"
+    instance MultispectralCamera.Data_Out : component:Port [
+        component:direction "Out"
+    ]
+
+    ref instance components:CameraControlUnit [
+        component:hasPort CameraControlUnit.Control_Out
+    ]
+
+    @dc:description "Camera timing and acquisition command output."
+    @rdfschema:label "CameraControlUnit.Control_Out"
+    instance CameraControlUnit.Control_Out : component:Port [
+        component:direction "Out"
+    ]
+
+    ref instance components:CameraDataInterface [
+        component:hasPort CameraDataInterface.Data_In
+        component:hasPort CameraDataInterface.Data_Out
+    ]
+
+    @dc:description "Raw multispectral image input."
+    @rdfschema:label "CameraDataInterface.Data_In"
+    instance CameraDataInterface.Data_In : component:Port [
+        component:direction "In"
+    ]
+
+    @dc:description "Multispectral data output to payload processor."
+    @rdfschema:label "CameraDataInterface.Data_Out"
+    instance CameraDataInterface.Data_Out : component:Port [
+        component:direction "Out"
+    ]
+
+    ref instance components:PayloadProcessor [
+        component:hasPort PayloadProcessor.Data_In
+    ]
+
+    @dc:description "Payload image data input."
+    @rdfschema:label "PayloadProcessor.Data_In"
+    instance PayloadProcessor.Data_In : component:Port [
+        component:direction "In"
+    ]
+
+    @dc:description "Multispectral image samples transferred for payload processing."
+    instance MultispectralImageData : component:Signal
+
+    @dc:description "Carries acquisition commands from the camera controller."
+    relation instance Conn_CameraControl_to_Camera : component:Connection [
+        from CameraControlUnit.Control_Out
+        to MultispectralCamera.Command_In
+        component:transfers CommandSignal
+    ]
+
+    @dc:description "Supplies electrical power from platform to camera."
+    relation instance Conn_PlatformPower_to_Camera : component:Connection [
+        from Platform.Power_Out
+        to MultispectralCamera.Power_In
+        component:transfers ElectricalPower
+    ]
+
+    @dc:description "Carries camera images to the data interface."
+    relation instance Conn_Camera_to_DataInterface : component:Connection [
+        from MultispectralCamera.Data_Out
+        to CameraDataInterface.Data_In
+        component:transfers MultispectralImageData
+    ]
+
+    @dc:description "Delivers multispectral images to the payload processor."
+    relation instance Conn_DataInterface_to_Processor : component:Connection [
+        from CameraDataInterface.Data_Out
+        to PayloadProcessor.Data_In
+        component:transfers MultispectralImageData
+    ]
+
+    @rdfschema:label "DetectorArray.Image_Out"
+    @dc:description "Analog detector image samples for readout."
+    instance DetectorArray.Image_Out : component:Port [
+        component:portOf components:DetectorArray
+        component:direction "Out"
+    ]
+
+    @rdfschema:label "ReadoutElectronics.Image_In"
+    @dc:description "Analog detector image input."
+    instance ReadoutElectronics.Image_In : component:Port [
+        component:portOf components:ReadoutElectronics
+        component:direction "In"
+    ]
+
+    @rdfschema:label "ReadoutElectronics.Image_Out"
+    @dc:description "Digitized multispectral image output."
+    instance ReadoutElectronics.Image_Out : component:Port [
+        component:portOf components:ReadoutElectronics
+        component:direction "Out"
+    ]
 }

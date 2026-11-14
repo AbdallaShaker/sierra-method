@@ -1,0 +1,353 @@
+﻿diff --git a/src/method/oml/www.modelware.io/sierra/stakeholder.oml b/src/method/oml/www.modelware.io/sierra/stakeholder.oml
+index 870f358..b6e9d16 100644
+--- a/src/method/oml/www.modelware.io/sierra/stakeholder.oml
++++ b/src/method/oml/www.modelware.io/sierra/stakeholder.oml
+@@ -15,6 +15,10 @@ vocabulary <https://www.modelware.io/sierra/stakeholder#> as stakeholder {
+     concept Requirement < base:Categorized, base:Prioritized, base:Expressible, base:Element
+ 
+     @rdfs:comment "Indicates that a Stakeholder states a Need."
++    concept CriticalRequirement = Requirement [
++        restricts base:priority to "High"
++    ]
++
+     relation expresses [
+         from Stakeholder
+         to Concern
+diff --git a/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/capabilities.oml b/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/capabilities.oml
+index aedde6e..269ca84 100644
+--- a/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/capabilities.oml
++++ b/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/capabilities.oml
+@@ -45,4 +45,10 @@ description <https://fireforce6.github.io/mission-control/operational-analysis/c
+         base:description "Integrate Fire Cloud telemetry for environment and drone data."
+         mission:isRequiredBy objectives:RealTimeAwareness
+     ]
++
++    @dc:description "Receive and process multispectral imagery to support real-time awareness."
++    instance MultispectralDataProcessing : mission:Capability [
++        base:description "Enable reception and processing of multispectral image data from the camera instrument."
++        mission:isRequiredBy objectives:RealTimeAwareness
++    ]
+ }
+diff --git a/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/entities.oml b/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/entities.oml
+index f985945..cfe6d71 100644
+--- a/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/entities.oml
++++ b/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/entities.oml
+@@ -17,6 +17,7 @@ description <https://fireforce6.github.io/mission-control/operational-analysis/e
+         ent:hasCapability capabilities:AITaskApproval
+         ent:hasCapability capabilities:CriticalAlertDisplay
+         ent:hasCapability capabilities:FireCloudIntegration
++        ent:hasCapability capabilities:MultispectralDataProcessing
+     ]
+ 
+     instance FireCloud : ent:Entity [
+diff --git a/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/requirements.oml b/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/requirements.oml
+index 6654f91..29d1234 100644
+--- a/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/requirements.oml
++++ b/src/model/oml/fireforce6.github.io/mission-control/operational-analysis/requirements.oml
+@@ -61,4 +61,22 @@ description <https://fireforce6.github.io/mission-control/operational-analysis/r
+         base:category "L2"
+         base:priority "Medium"
+     ]
++
++    @dc:description "Acquire multispectral imagery for situational awareness."
++    instance R8 : stakeholder:Requirement [
++        base:description "Multispectral Image Acquisition"
++        base:expression "The system shall acquire multispectral images of designated target areas."
++        stakeholder:isStatedBy stakeholders:SystemsEngineer
++        base:category "L2"
++        base:priority "High"
++    ]
++
++    @dc:description "Deliver multispectral images for interoperable payload processing."
++    instance R9 : stakeholder:Requirement [
++        base:description "Multispectral Data Delivery"
++        base:expression "The system shall deliver acquired multispectral image data to the Payload Processor."
++        stakeholder:isStatedBy stakeholders:SystemsEngineer
++        base:category "L2"
++        base:priority "High"
++    ]
+ }
+diff --git a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/components.oml b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/components.oml
+index 2664abd..ae1d6d4 100644
+--- a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/components.oml
++++ b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/components.oml
+@@ -828,6 +828,60 @@ description <https://fireforce6.github.io/mission-control/system-analysis/compon
+         base:isContainedBy CMOSImager
+     ]
+ 
++    @dc:description "Multispectral imaging camera instrument within the FireSat payload."
++    instance MultispectralCamera : component:Component [
++        base:description "Multispectral Imaging Camera Instrument"
++        base:isContainedBy Payload
++    ]
++
++    @dc:description "Collects incoming light and selects spectral bands."
++    instance OpticalAssembly : component:Component [
++        base:description "Optical Assembly of the Multispectral Camera"
++        base:isContainedBy MultispectralCamera
++    ]
++
++    @dc:description "Focuses incoming light onto the detector optical path."
++    instance MultispectralPrimaryLens : component:Component [
++        base:description "Primary Imaging Lens of the Multispectral Camera"
++        base:isContainedBy OpticalAssembly
++    ]
++
++    @dc:description "Selects the spectral band for image acquisition."
++    instance SpectralFilterWheel : component:Component [
++        base:description "Spectral Band Selection Filter Wheel"
++        base:isContainedBy OpticalAssembly
++    ]
++
++    @dc:description "Converts incoming optical energy into sampled image data."
++    instance DetectorAssembly : component:Component [
++        base:description "Multispectral Detector Assembly"
++        base:isContainedBy MultispectralCamera
++    ]
++
++    @dc:description "Senses the selected spectral image."
++    instance DetectorArray : component:Component [
++        base:description "Multispectral Imaging Detector Array"
++        base:isContainedBy DetectorAssembly
++    ]
++
++    @dc:description "Digitizes detector outputs."
++    instance ReadoutElectronics : component:Component [
++        base:description "Detector Readout Electronics"
++        base:isContainedBy DetectorAssembly
++    ]
++
++    @dc:description "Controls camera timing and acquisition; preliminary mass estimate 0.20 kg."
++    instance CameraControlUnit : component:Component [
++        base:description "Camera Control and Timing Unit"
++        base:isContainedBy MultispectralCamera
++    ]
++
++    @dc:description "Transfers camera images to payload processing; preliminary mass estimate 0.15 kg."
++    instance CameraDataInterface : component:Component [
++        base:description "Camera Data Interface to Payload Processing Unit"
++        base:isContainedBy MultispectralCamera
++    ]
++
+     instance PayloadProcessor : component:Component [
+         base:description "Payload Data Processing Unit"
+         base:isContainedBy ElectronicsSegment
+diff --git a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml
+index 1d39000..02c7737 100644
+--- a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml
++++ b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml
+@@ -1,22 +1,33 @@
+ description <https://fireforce6.github.io/mission-control/system-analysis/connections#> as connections {
+-
+-	extends <https://fireforce6.github.io/mission-control/system-analysis/components#> as components
+-
+-	uses <https://www.modelware.io/sierra/component#> as component
++    extends <https://fireforce6.github.io/mission-control/system-analysis/components#> as components
++    uses <https://www.modelware.io/sierra/component#> as component
++    uses <http://purl.org/dc/elements/1.1/> as dc
+ 
+     ref instance components:FireSat [
+         component:hasPort FireSat.Command_In
+         component:hasPort FireSat.Telemetry_Out
+     ]
+-    instance FireSat.Command_In : component:Port [ component:direction "In" ]
+-    instance FireSat.Telemetry_Out : component:Port [ component:direction "Out" ]
++
++    instance FireSat.Command_In : component:Port [
++        component:direction "In"
++    ]
++
++    instance FireSat.Telemetry_Out : component:Port [
++        component:direction "Out"
++    ]
+ 
+     ref instance components:Payload [
+         component:hasPort Payload.Data_Out
+         component:hasPort Payload.Power_In
+     ]
+-    instance Payload.Data_Out : component:Port [ component:direction "Out" ]
+-    instance Payload.Power_In : component:Port [ component:direction "In" ]
++
++    instance Payload.Data_Out : component:Port [
++        component:direction "Out"
++    ]
++
++    instance Payload.Power_In : component:Port [
++        component:direction "In"
++    ]
+ 
+     ref instance components:Platform [
+         component:hasPort Platform.Data_In
+@@ -24,21 +35,41 @@ description <https://fireforce6.github.io/mission-control/system-analysis/connec
+         component:hasPort Platform.Power_Out
+         component:hasPort Platform.Command_In
+     ]
+-    instance Platform.Data_In : component:Port [ component:direction "In" ]
+-    instance Platform.Data_Out : component:Port [ component:direction "Out" ]
+-    instance Platform.Power_Out : component:Port [ component:direction "Out" ]
+-    instance Platform.Command_In : component:Port [ component:direction "In" ]
++
++    instance Platform.Data_In : component:Port [
++        component:direction "In"
++    ]
++
++    instance Platform.Data_Out : component:Port [
++        component:direction "Out"
++    ]
++
++    instance Platform.Power_Out : component:Port [
++        component:direction "Out"
++    ]
++
++    instance Platform.Command_In : component:Port [
++        component:direction "In"
++    ]
+ 
+     ref instance components:PropulsionSegment [
+         component:hasPort Propulsion.Command_In
+         component:hasPort Propulsion.Power_In
+     ]
+-    instance Propulsion.Command_In : component:Port [ component:direction "In" ]
+-    instance Propulsion.Power_In : component:Port [ component:direction "In" ]
+ 
+-    instance TelemetrySignal : component:Signal []
+-    instance CommandSignal : component:Signal []
+-    instance ElectricalPower : component:Energy []
++    instance Propulsion.Command_In : component:Port [
++        component:direction "In"
++    ]
++
++    instance Propulsion.Power_In : component:Port [
++        component:direction "In"
++    ]
++
++    instance TelemetrySignal : component:Signal
++
++    instance CommandSignal : component:Signal
++
++    instance ElectricalPower : component:Energy
+ 
+     relation instance Conn_FireSatCmd_to_Platform : component:Connection [
+         from FireSat.Command_In
+@@ -70,4 +101,88 @@ description <https://fireforce6.github.io/mission-control/system-analysis/connec
+         component:transfers TelemetrySignal
+     ]
+ 
++    ref instance components:MultispectralCamera [
++        component:hasPort MultispectralCamera.Power_In
++        component:hasPort MultispectralCamera.Command_In
++        component:hasPort MultispectralCamera.Data_Out
++    ]
++
++    @dc:description "Electrical power input."
++    instance MultispectralCamera.Power_In : component:Port [
++        component:direction "In"
++    ]
++
++    @dc:description "Acquisition command input."
++    instance MultispectralCamera.Command_In : component:Port [
++        component:direction "In"
++    ]
++
++    @dc:description "Multispectral image output."
++    instance MultispectralCamera.Data_Out : component:Port [
++        component:direction "Out"
++    ]
++
++    ref instance components:CameraControlUnit [
++        component:hasPort CameraControlUnit.Control_Out
++    ]
++
++    @dc:description "Camera timing and acquisition command output."
++    instance CameraControlUnit.Control_Out : component:Port [
++        component:direction "Out"
++    ]
++
++    ref instance components:CameraDataInterface [
++        component:hasPort CameraDataInterface.Data_In
++        component:hasPort CameraDataInterface.Data_Out
++    ]
++
++    @dc:description "Raw multispectral image input."
++    instance CameraDataInterface.Data_In : component:Port [
++        component:direction "In"
++    ]
++
++    @dc:description "Multispectral data output to payload processor."
++    instance CameraDataInterface.Data_Out : component:Port [
++        component:direction "Out"
++    ]
++
++    ref instance components:PayloadProcessor [
++        component:hasPort PayloadProcessor.Data_In
++    ]
++
++    @dc:description "Payload image data input."
++    instance PayloadProcessor.Data_In : component:Port [
++        component:direction "In"
++    ]
++
++    @dc:description "Multispectral image samples transferred for payload processing."
++    instance MultispectralImageData : component:Signal
++
++    @dc:description "Carries acquisition commands from the camera controller."
++    relation instance Conn_CameraControl_to_Camera : component:Connection [
++        from CameraControlUnit.Control_Out
++        to MultispectralCamera.Command_In
++        component:transfers CommandSignal
++    ]
++
++    @dc:description "Supplies electrical power from platform to camera."
++    relation instance Conn_PlatformPower_to_Camera : component:Connection [
++        from Platform.Power_Out
++        to MultispectralCamera.Power_In
++        component:transfers ElectricalPower
++    ]
++
++    @dc:description "Carries camera images to the data interface."
++    relation instance Conn_Camera_to_DataInterface : component:Connection [
++        from MultispectralCamera.Data_Out
++        to CameraDataInterface.Data_In
++        component:transfers MultispectralImageData
++    ]
++
++    @dc:description "Delivers multispectral images to the payload processor."
++    relation instance Conn_DataInterface_to_Processor : component:Connection [
++        from CameraDataInterface.Data_Out
++        to PayloadProcessor.Data_In
++        component:transfers MultispectralImageData
++    ]
+ }
+diff --git a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/masses.oml b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/masses.oml
+index 4842f09..e5e623a 100644
+--- a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/masses.oml
++++ b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/masses.oml
+@@ -465,4 +465,28 @@ description <https://fireforce6.github.io/mission-control/system-analysis/masses
+     ref instance components:GPSProcessor : component:PhysicalPart [
+         component:mass 0.2^^si:kg
+     ]
++
++    ref instance components:MultispectralPrimaryLens : component:PhysicalPart [
++        component:mass 0.25^^si:kg
++    ]
++
++    ref instance components:SpectralFilterWheel : component:PhysicalPart [
++        component:mass 0.3^^si:kg
++    ]
++
++    ref instance components:DetectorArray : component:PhysicalPart [
++        component:mass 0.2^^si:kg
++    ]
++
++    ref instance components:ReadoutElectronics : component:PhysicalPart [
++        component:mass 0.25^^si:kg
++    ]
++
++    ref instance components:CameraControlUnit : component:PhysicalPart [
++        component:mass 0.2^^si:kg
++    ]
++
++    ref instance components:CameraDataInterface : component:PhysicalPart [
++        component:mass 0.15^^si:kg
++    ]
+ }

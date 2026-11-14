@@ -45,4 +45,10 @@ description <https://fireforce6.github.io/mission-control/operational-analysis/c
         base:description "Integrate Fire Cloud telemetry for environment and drone data."
         mission:isRequiredBy objectives:RealTimeAwareness
     ]
+
+    @dc:description "Receive and process multispectral imagery to support real-time awareness."
+    instance MultispectralDataProcessing : mission:Capability [
+        base:description "Enable reception and processing of multispectral image data from the camera instrument."
+        mission:isRequiredBy objectives:RealTimeAwareness
+    ]
 }

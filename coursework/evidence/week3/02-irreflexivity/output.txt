@@ -1,0 +1,27 @@
+COMMAND: oml reason -e -o D:\System_Engineering_OML\sierra-method-week2\coursework\evidence\week3\02-irreflexivity/owl 
+oml.cmd : Inconsistency found in: fireforce6.github.io\mission-control\system-analysis\components.ttl
+At D:\System_Engineering_OML\sierra-method-week2\coursework\run-week3.ps1:27 char:5
++     & $Oml reason -e -o "$folder/owl" @extra 2>&1 | Tee-Object -FileP ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Inconsistency f...\components.ttl:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Issue: Error (KB is inconsistent!): Irreflexive property FunInv(isContainedBy)
+
+Highlight: Irreflexive property FunInv(isContainedBy)
+Evidence:
+  base:isContainedBy owl:inverseOf base:contains .
+  components:FireSat base:isContainedBy components:FireSat .
+
+Explanation:
+@prefix components: <https://fireforce6.github.io/mission-control/system-analysis/components#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix base: <https://www.modelware.io/sierra/base#> .
+
+base:isContainedBy owl:inverseOf base:contains .
+
+base:contains a owl:IrreflexiveProperty .
+
+components:FireSat base:isContainedBy components:FireSat .
+EXIT CODE: 1

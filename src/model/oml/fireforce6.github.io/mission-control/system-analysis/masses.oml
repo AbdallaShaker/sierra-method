@@ -465,4 +465,28 @@ description <https://fireforce6.github.io/mission-control/system-analysis/masses
     ref instance components:GPSProcessor : component:PhysicalPart [
         component:mass 0.2^^si:kg
     ]
+
+    ref instance components:MultispectralPrimaryLens : component:PhysicalPart [
+        component:mass 0.25^^si:kg
+    ]
+
+    ref instance components:SpectralFilterWheel : component:PhysicalPart [
+        component:mass 0.3^^si:kg
+    ]
+
+    ref instance components:DetectorArray : component:PhysicalPart [
+        component:mass 0.2^^si:kg
+    ]
+
+    ref instance components:ReadoutElectronics : component:PhysicalPart [
+        component:mass 0.25^^si:kg
+    ]
+
+    ref instance components:CameraControlUnit : component:PhysicalPart [
+        component:mass 0.2^^si:kg
+    ]
+
+    ref instance components:CameraDataInterface : component:PhysicalPart [
+        component:mass 0.15^^si:kg
+    ]
 }

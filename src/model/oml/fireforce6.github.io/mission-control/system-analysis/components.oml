@@ -828,6 +828,60 @@ description <https://fireforce6.github.io/mission-control/system-analysis/compon
         base:isContainedBy CMOSImager
     ]
 
+    @dc:description "Multispectral imaging camera instrument within the FireSat payload."
+    instance MultispectralCamera : component:Component [
+        base:description "Multispectral Imaging Camera Instrument"
+        base:isContainedBy Payload
+    ]
+
+    @dc:description "Collects incoming light and selects spectral bands."
+    instance OpticalAssembly : component:Component [
+        base:description "Optical Assembly of the Multispectral Camera"
+        base:isContainedBy MultispectralCamera
+    ]
+
+    @dc:description "Focuses incoming light onto the detector optical path."
+    instance MultispectralPrimaryLens : component:Component [
+        base:description "Primary Imaging Lens of the Multispectral Camera"
+        base:isContainedBy OpticalAssembly
+    ]
+
+    @dc:description "Selects the spectral band for image acquisition."
+    instance SpectralFilterWheel : component:Component [
+        base:description "Spectral Band Selection Filter Wheel"
+        base:isContainedBy OpticalAssembly
+    ]
+
+    @dc:description "Converts incoming optical energy into sampled image data."
+    instance DetectorAssembly : component:Component [
+        base:description "Multispectral Detector Assembly"
+        base:isContainedBy MultispectralCamera
+    ]
+
+    @dc:description "Senses the selected spectral image."
+    instance DetectorArray : component:Component [
+        base:description "Multispectral Imaging Detector Array"
+        base:isContainedBy DetectorAssembly
+    ]
+
+    @dc:description "Digitizes detector outputs."
+    instance ReadoutElectronics : component:Component [
+        base:description "Detector Readout Electronics"
+        base:isContainedBy DetectorAssembly
+    ]
+
+    @dc:description "Controls camera timing and acquisition; preliminary mass estimate 0.20 kg."
+    instance CameraControlUnit : component:Component [
+        base:description "Camera Control and Timing Unit"
+        base:isContainedBy MultispectralCamera
+    ]
+
+    @dc:description "Transfers camera images to payload processing; preliminary mass estimate 0.15 kg."
+    instance CameraDataInterface : component:Component [
+        base:description "Camera Data Interface to Payload Processing Unit"
+        base:isContainedBy MultispectralCamera
+    ]
+
     instance PayloadProcessor : component:Component [
         base:description "Payload Data Processing Unit"
         base:isContainedBy ElectronicsSegment

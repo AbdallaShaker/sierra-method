@@ -1,0 +1,3 @@
+COMMAND: oml reason -e -o D:\System_Engineering_OML\sierra-method-week2\coursework\evidence\week3\08-power-rule/owl 
+reason: 36 ontology file(s) reasoned in coursework\evidence\week3\08-power-rule\owl (36 entailment artifact file(s) written) [3.6s]
+EXIT CODE: 0

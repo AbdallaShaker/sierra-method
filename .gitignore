@@ -8,3 +8,7 @@ node_modules
 
 # Jupyter artifacts
 .ipynb_checkpoints/
+
+# Week 3 reasoning runs regenerate these OWL artifacts locally. The concise
+# command outputs and source diffs remain versionable evidence.
+coursework/evidence/week3/**/owl/

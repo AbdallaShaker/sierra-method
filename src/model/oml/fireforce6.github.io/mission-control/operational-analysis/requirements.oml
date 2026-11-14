@@ -61,4 +61,22 @@ description <https://fireforce6.github.io/mission-control/operational-analysis/r
         base:category "L2"
         base:priority "Medium"
     ]
+
+    @dc:description "Acquire multispectral imagery for situational awareness."
+    instance R8 : stakeholder:Requirement [
+        base:description "Multispectral Image Acquisition"
+        base:expression "The system shall acquire multispectral images of designated target areas."
+        stakeholder:isStatedBy stakeholders:SystemsEngineer
+        base:category "L2"
+        base:priority "High"
+    ]
+
+    @dc:description "Deliver multispectral images for interoperable payload processing."
+    instance R9 : stakeholder:Requirement [
+        base:description "Multispectral Data Delivery"
+        base:expression "The system shall deliver acquired multispectral image data to the Payload Processor."
+        stakeholder:isStatedBy stakeholders:SystemsEngineer
+        base:category "L2"
+        base:priority "High"
+    ]
 }

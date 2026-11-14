@@ -1,0 +1,49 @@
+COMMAND: oml reason -e -o D:\System_Engineering_OML\sierra-method-week2\coursework\evidence\week3\06b-disjoint-domains/owl 
+oml.cmd : Inconsistency found in: fireforce6.github.io\mission-control\bundle.ttl
+At D:\System_Engineering_OML\sierra-method-week2\coursework\run-week3.ps1:27 char:5
++     & $Oml reason -e -o "$folder/owl" @extra 2>&1 | Tee-Object -FileP ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Inconsistency f...trol\bundle.ttl:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Issue: Error (KB is inconsistent!): An individual belongs to a type and its complement
+
+Highlight: An individual belongs to a type and its complement
+Evidence:
+  base:priority rdfs:domain component:Component .
+  concerns:SafetyOfficerNeeds base:priority "High" .
+
+Explanation:
+@prefix process: <https://www.modelware.io/sierra/process#> .
+@prefix component: <https://www.modelware.io/sierra/component#> .
+@prefix mission: <https://www.modelware.io/sierra/mission#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix scenario: <https://www.modelware.io/sierra/scenario#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix state: <https://www.modelware.io/sierra/state#> .
+@prefix concerns: <https://fireforce6.github.io/mission-control/context-analysis/concerns#> .
+@prefix stakeholder: <https://www.modelware.io/sierra/stakeholder#> .
+@prefix entity: <https://www.modelware.io/sierra/entity#> .
+@prefix base: <https://www.modelware.io/sierra/base#> .
+
+concerns:SafetyOfficerNeeds
+  a stakeholder:Concern ;
+  base:priority  "High" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( [ owl:intersectionOf ( [ owl:complementOf entity:Actor ]
+        entity:Entity
+      ) ]
+      [ owl:intersectionOf ( [ owl:complementOf entity:Actor ]
+          stakeholder:Stakeholder
+      ) ]
+      base:Condition base:Contains base:Item component:Component component:Connection component:Port entity:Actor 
+mission:Capability mission:Mission process:Activity process:Flow process:Process scenario:Execution scenario:Fragment 
+scenario:Lifeline scenario:Message scenario:Operand scenario:Scenario scenario:TimePoint scenario:TimingConstraint 
+stakeholder:Concern stakeholder:Requirement state:State state:StateMachine state:Transition
+  )
+] .
+
+base:priority rdfs:domain component:Component .
+EXIT CODE: 1

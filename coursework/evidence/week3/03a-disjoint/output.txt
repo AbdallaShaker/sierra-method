@@ -1,0 +1,23 @@
+COMMAND: oml reason -e -o D:\System_Engineering_OML\sierra-method-week2\coursework\evidence\week3\03a-disjoint/owl 
+oml.cmd : Inconsistency found in: fireforce6.github.io\mission-control\bundle.ttl
+At D:\System_Engineering_OML\sierra-method-week2\coursework\run-week3.ps1:27 char:5
++     & $Oml reason -e -o "$folder/owl" @extra 2>&1 | Tee-Object -FileP ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Inconsistency f...trol\bundle.ttl:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Issue: Error (KB is inconsistent!): An individual belongs to a type and its complement
+
+Explanation:
+@prefix component: <https://www.modelware.io/sierra/component#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix connections: <https://fireforce6.github.io/mission-control/system-analysis/connections#> .
+
+connections:ElectricalPower
+  a component:Signal , component:Energy .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( component:Energy component:Material component:Signal )
+] .
+EXIT CODE: 1
