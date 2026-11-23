@@ -10,7 +10,7 @@
     "Create project artifacts in English."
   ],
   "official_source": "https://github.com/modelware/sie-502/blob/main/instructions/Week6.md",
-  "status": "Tasks 1-2 in progress: isolated worktrees exist, OML CLI and OML Code are both 0.26.8, and the baseline lint, validation, and reasoning gates pass with the language server active.",
+  "status": "Tasks 1-2 complete and Task 3 prepared: clean worktrees and passing OML baseline exist; the controlled Week 6 prompt set and evidence protocol are frozen before live experiments.",
   "known_facts": [
     "The repository contains completed Week 5 analysis artifacts.",
     "Official Week 6 includes Assignment 6 for Fire Force and a separate cumulative Project 4 Week 6 component.",
@@ -31,6 +31,8 @@
     ,"Project 4 worktree: D:\\System_Engineering_OML\\sierra-method-Assignments-worktrees\\project4-week6 at baseline commit 23d5916."
     ,"The latest OML CLI 0.26.8 was installed. The initial version check raced npm extraction; after completion, the CLI and global dependency tree verified successfully."
     ,"OML CLI gates require the language server. With oml start active in the Assignment 6 worktree, lint checked 41 files, validation scanned 30 SHACL targets, and reasoning processed 36 ontology files successfully."
+    ,"The frozen Assignment 6 questions cover connection conformance, unconnected owned/directed ports, and orphan ports."
+    ,"The frozen Project 4 prompt set contains three read prompts and three write prompts with SHA-256 hashes. W3 deliberately requests the invalid direction Sideways, while the Sierra Direction scalar allows only In or Out."
   ],
   "assignment_6_requirements": {
     "setup": [
