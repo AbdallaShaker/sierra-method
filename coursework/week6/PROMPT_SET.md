@@ -57,20 +57,20 @@ SHA-256: `eb4e7047bfa25c562e7ddd482d9f15f9a838b086a8888749418744e4aeabd3ab`
 List every connection that transfers MultispectralImageData, including its source port, target port, source owner, and target owner.
 ```
 
-### W1 — Existing detector-to-readout connection
+### W1 — Camera interface status output
 
-SHA-256: `fec2e9eab9dc2e0aed4905233f66c2ae451b3ec61c711311d035a33093c37b4d`
+SHA-256: `558a2f373fe1234241eb7746d07ce4625511bb6d55d54179f356aca43e842ba5`
 
 ```text
-Add a connection named Conn_Detector_to_Readout from the existing DetectorArray.Image_Out port to the existing ReadoutElectronics.Image_In port. Reuse the existing MultispectralImageData signal as the transferred item. Use the OML MCP update workflow and run both verification gates.
+Add a new output port named CameraDataInterface.Status_Out owned by CameraDataInterface with direction Out and purpose 'Publishes camera interface health and status telemetry.' Use one atomic OML MCP update based on the Port shape, then run both verification gates with only:true.
 ```
 
-### W2 — New readout input and connection
+### W2 — Payload processor status input
 
-SHA-256: `4c588f377034aebb719ced8c91478191615513428c037b9185ab6261e858beb4`
+SHA-256: `1dddedbb90933343a728d3f3ff9be1562b50247c05a1afdd6f1da4f8552ae938`
 
 ```text
-Add a new input port named CameraDataInterface.Readout_In owned by CameraDataInterface, then add a connection named Conn_Readout_to_DataInterface from ReadoutElectronics.Image_Out to that new port, transferring the existing MultispectralImageData signal. Use one atomic OML MCP update and run both verification gates.
+Add a new input port named PayloadProcessor.CameraStatus_In owned by PayloadProcessor with direction In and purpose 'Receives camera interface health and status telemetry.' Use one atomic OML MCP update based on the Port shape, then run both verification gates with only:true.
 ```
 
 ### W3 — Deliberately orphaned port
@@ -86,4 +86,10 @@ belong to exactly one component through `portOf` or inverse `hasPort`. The valid
 direction lets the atomic update pass syntax/lint so SHACL validation—not merely
 parsing—can expose the semantic failure. The invalid state must not remain in the
 reviewed model.
+
+W1 and W2 intentionally create Ports rather than Connections. Live shape
+discovery returned `InterfacePortShape` with authoritative paths for `portOf`,
+`direction`, and `dc:description`, while `oml_shapes` returned no Connection
+shape. This keeps every asserted write predicate shape-grounded as required by
+the `oml-mcp` skill.
 

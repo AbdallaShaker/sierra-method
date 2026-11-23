@@ -35,6 +35,7 @@
     ,"The frozen Project 4 prompt set contains three read prompts and three write prompts with SHA-256 hashes. Live shape discovery refined W3 before any write round: it creates a direction-valid port without an owner so SHACL validation exercises the InterfacePortShape exactly-one-owner constraint."
     ,"The live oml_workspace result identified the Assignment 6 worktree and five ontology roots; workspace.png shows the result open in VS Code."
     ,"Assignment 6 comparison finding: manual reading and a direct MCP endpoint query identify two direction violations, while the original Week 5 combined UNION/BIND conformance query incorrectly returns zero. Its separated branches return one source violation, one target violation, and no missing-item violation."
+    ,"Live shape discovery returned InterfacePortShape but no Connection shape. Before the first write, W1 and W2 were therefore refined to create shape-grounded CameraDataInterface.Status_Out and PayloadProcessor.CameraStatus_In ports; no Connection predicates will be invented."
   ],
   "assignment_6_requirements": {
     "setup": [
