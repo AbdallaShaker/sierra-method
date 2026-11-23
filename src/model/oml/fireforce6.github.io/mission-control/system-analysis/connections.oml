@@ -224,4 +224,16 @@ description <https://fireforce6.github.io/mission-control/system-analysis/connec
         component:portOf components:ReadoutElectronics
         component:direction "Out"
     ]
+
+    @dc:description "Publishes camera interface health and status telemetry."
+    instance CameraDataInterface.Status_Out : component:Port [
+        component:portOf components:CameraDataInterface
+        component:direction "Out"
+    ]
+
+    @dc:description "Receives camera interface health and status telemetry."
+    instance PayloadProcessor.CameraStatus_In : component:Port [
+        component:portOf components:PayloadProcessor
+        component:direction "In"
+    ]
 }

@@ -1,0 +1,18 @@
+okoOML MCP tool: oml_workspace
+MCP server: @oml/mcp 0.26.8
+Protocol: 2024-11-05
+isError: false
+
+workspaceUri:
+file:///D:/System_Engineering_OML/sierra-method-Assignments-worktrees/week6-assignment6
+
+roots:
+- http://opencaesar.io/diagram
+- http://opencaesar.io/oml
+- http://www.w3.org/2003/11/swrlb
+- https://fireforce6.github.io/mission-control/bundle
+- https://fireforce6.github.io/mission-control/codegen/configs
+
+Raw tool result:
+{"workspaceUri":"file:///D:/System_Engineering_OML/sierra-method-Assignments-worktrees/week6-assignment6","roots":["http://opencaesar.io/diagram","http://opencaesar.io/oml","http://www.w3.org/2003/11/swrlb","https://fireforce6.github.io/mission-control/bundle","https://fireforce6.github.io/mission-control/codegen/configs"]}
+
