@@ -10,7 +10,7 @@
     "Create project artifacts in English."
   ],
   "official_source": "https://github.com/modelware/sie-502/blob/main/instructions/Week6.md",
-  "status": "Week 6 design approved and implementation plan prepared; execution has not started yet.",
+  "status": "Tasks 1-2 in progress: isolated worktrees exist, OML CLI and OML Code are both 0.26.8, and the baseline lint, validation, and reasoning gates pass with the language server active.",
   "known_facts": [
     "The repository contains completed Week 5 analysis artifacts.",
     "Official Week 6 includes Assignment 6 for Fire Force and a separate cumulative Project 4 Week 6 component.",
@@ -27,6 +27,10 @@
     "The user approved the Week 6 design on 2026-11-23.",
     "The implementation plan is docs/superpowers/plans/2026-11-23-week6-agent-experiment.md."
     ,"Project 4 disposable-round evidence will be preserved outside the cleaned experiment worktree in .week6-evidence/project4, and its branch will commit only the Round 4 skill adjustment."
+    ,"Assignment 6 worktree: D:\\System_Engineering_OML\\sierra-method-Assignments-worktrees\\week6-assignment6 at planning commit a3f89fa."
+    ,"Project 4 worktree: D:\\System_Engineering_OML\\sierra-method-Assignments-worktrees\\project4-week6 at baseline commit 23d5916."
+    ,"The latest OML CLI 0.26.8 was installed. The initial version check raced npm extraction; after completion, the CLI and global dependency tree verified successfully."
+    ,"OML CLI gates require the language server. With oml start active in the Assignment 6 worktree, lint checked 41 files, validation scanned 30 SHACL targets, and reasoning processed 36 ontology files successfully."
   ],
   "assignment_6_requirements": {
     "setup": [

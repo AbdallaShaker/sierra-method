@@ -1,0 +1,5 @@
+Command: oml reason
+Exit code: 0
+
+reason: 36 ontology file(s) reasoned in build\owl (36 entailment artifact file(s) written) [5.0s]
+

@@ -1,0 +1,5 @@
+Command: oml lint
+Exit code: 0
+
+lint: 41 OML file(s) checked. [808ms]
+

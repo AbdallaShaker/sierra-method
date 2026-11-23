@@ -1,0 +1,5 @@
+Command: oml validate
+Exit code: 0
+
+validate: 30 SHACL target(s) scanned [1.3s]
+
