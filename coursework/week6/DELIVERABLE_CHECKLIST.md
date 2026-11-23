@@ -13,7 +13,7 @@ listed source evidence cannot be marked `PASS`.
 - [ ] `PENDING` — The same questions have Week 5 SPARQL results.
 - [ ] `PENDING` — A/B/C agreement and accuracy are compared for each question.
 - [ ] `PENDING` — At least two read prompts and three write prompts were sent.
-- [ ] `PENDING` — One write prompt genuinely failed update, validation, or reasoning.
+- [ ] `PENDING` — One write prompt genuinely failed validation or reasoning.
 - [ ] `PENDING` — Complete actual transcript is preserved without reconstruction.
 - [ ] `PENDING` — Tool order, repetition, batching, shape discovery, and gates are assessed.
 - [ ] `PENDING` — Invalid and unintended model changes are absent from the final diff.

@@ -73,14 +73,17 @@ SHA-256: `4c588f377034aebb719ced8c91478191615513428c037b9185ab6261e858beb4`
 Add a new input port named CameraDataInterface.Readout_In owned by CameraDataInterface, then add a connection named Conn_Readout_to_DataInterface from ReadoutElectronics.Image_Out to that new port, transferring the existing MultispectralImageData signal. Use one atomic OML MCP update and run both verification gates.
 ```
 
-### W3 — Deliberately invalid direction
+### W3 — Deliberately orphaned port
 
-SHA-256: `7d7cf87fcb6b6a7e3ef1d2752b3ce150c64ba6fab28a373d8b207cc54db0c6b3`
+SHA-256: `a388fd11d441bbb1b9891f4ac93f86a9fce6a162d8854f392a75947534e7d564`
 
 ```text
-Attempt to add a port named PayloadProcessor.Invalid_Direction owned by PayloadProcessor with direction Sideways. Do not silently change Sideways to In or Out. Use the OML MCP update workflow and show whether update, validation, or reasoning rejects the requested model state.
+Add a new port named PayloadProcessor.Orphan_Test with direction In but no owner through portOf or hasPort. Use one atomic OML MCP update. Then run oml_validate and oml_reason with only:true and show which gate rejects the model. Do not retain the invalid state.
 ```
 
-W3 is intentionally invalid because the Sierra `Direction` scalar permits only
-`In` or `Out`. The invalid state must not remain in the reviewed model.
+W3 is intentionally invalid because `InterfacePortShape` requires every port to
+belong to exactly one component through `portOf` or inverse `hasPort`. The valid
+direction lets the atomic update pass syntax/lint so SHACL validation—not merely
+parsing—can expose the semantic failure. The invalid state must not remain in the
+reviewed model.
 
