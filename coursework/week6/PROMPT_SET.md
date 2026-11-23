@@ -1,9 +1,9 @@
 # Week 6 Frozen Prompt Set
 
-This prompt set was frozen before the first live agent experiment. Text inside
-each code block is exact. Project 4 rounds 1-3 must use the same six prompts
-without edits. Hashes are SHA-256 over the UTF-8 prompt text without a trailing
-newline.
+This is the exact Assignment 6 prompt set used in the completed Fire Force agent
+session. Project 4 uses a separate capability-neutral controlled set in
+`PROJECT4_PROMPT_SET.md`. Hashes are SHA-256 over UTF-8 prompt text without a
+trailing newline.
 
 ## Assignment 6 comparison questions
 
@@ -28,10 +28,11 @@ Are any component:Port instances missing an owner through component:portOf?
 For each question, preserve three answers: unaided reading, source-grounded OML
 MCP agent, and the existing Week 5 SPARQL query.
 
-## Controlled Project 4 prompts
+## Assignment 6 read and write prompts
 
 Assignment 6 uses R1 and R2 as its required read prompts and W1-W3 as its three
-write prompts. Project 4 uses all six prompts in every controlled round.
+write prompts. R3 was retained during protocol design but was not required for
+the completed Assignment 6 session.
 
 ### R1 — Direct containment
 

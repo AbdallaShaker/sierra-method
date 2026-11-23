@@ -38,6 +38,7 @@
     ,"Live shape discovery returned InterfacePortShape but no Connection shape. Before the first write, W1 and W2 were therefore refined to create shape-grounded CameraDataInterface.Status_Out and PayloadProcessor.CameraStatus_In ports; no Connection predicates will be invented."
     ,"Assignment 6 fresh MCP session completed: W1 needed one rolled-back retry because dc:description is an annotation; W2 succeeded in one atomic call; W3 passed lint, failed SHACL validation with one error, remained OWL-consistent, and was removed through MCP."
     ,"The retained model diff contains only CameraDataInterface.Status_Out and PayloadProcessor.CameraStatus_In with owners, valid directions, and descriptions."
+    ,"Project 4 uses a separate capability-neutral prompt set in coursework/week6/PROJECT4_PROMPT_SET.md so Round 1 is not biased by instructions that explicitly name MCP. All rounds use the same six hashes."
   ],
   "assignment_6_requirements": {
     "setup": [

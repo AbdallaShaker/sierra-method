@@ -36,3 +36,7 @@ and a genuine screenshot. Round 4 must contain the comparison, full rerun log,
 report, and the commit hash of the adjusted skill. The evidence vault is not a
 substitute for the cumulative Project 4 submission in Week 8.
 
+The capability-neutral controlled prompts and hashes are recorded in
+`coursework/week6/PROJECT4_PROMPT_SET.md` and copied into the evidence vault as
+`PROMPT_SET.md`.
+
