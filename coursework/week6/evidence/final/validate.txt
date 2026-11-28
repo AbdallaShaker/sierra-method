@@ -1,0 +1,3 @@
+validate: 30 SHACL target(s) scanned [1.8s]
+exit_code=0
+

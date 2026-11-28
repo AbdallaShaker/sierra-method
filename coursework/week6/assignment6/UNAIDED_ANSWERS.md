@@ -1,9 +1,9 @@
-# Assignment 6 — Unaided Answers
+# Assignment 6 — Unaided Answer Worksheet
 
-These answers were written before starting the OML MCP session. They come from
-manually reading `connections.oml` and following the declared port directions,
-ownership statements, and connection endpoints. No SPARQL or MCP result was
-used to form them.
+**Student completion required.** The text below was prepared as a draft during
+the assignment workflow; it must not be represented as the student's unaided
+work. The student must replace or independently confirm each answer and add the
+declaration at the end in their own words.
 
 ## Q1 — Connection conformance
 
@@ -38,4 +38,10 @@ The port-gap and orphan answers are high confidence because the relevant list
 is small. The conformance answer is a deliberate manual interpretation of the
 declared directions; inference or query scoping could cause the executable
 analysis to differ, which is exactly what the Assignment 6 comparison tests.
+
+## Student declaration
+
+Replace this line with your own declaration after answering independently:
+
+`PENDING — I independently answered Q1-Q3 before consulting the MCP and SPARQL results.`
 

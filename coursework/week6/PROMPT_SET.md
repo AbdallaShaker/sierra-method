@@ -1,9 +1,8 @@
 # Week 6 Frozen Prompt Set
 
 This is the exact Assignment 6 prompt set used in the completed Fire Force agent
-session. Project 4 uses a separate capability-neutral controlled set in
-`PROJECT4_PROMPT_SET.md`. Hashes are SHA-256 over UTF-8 prompt text without a
-trailing newline.
+session. Project 4 is outside this package. Hashes are SHA-256 over UTF-8 prompt
+text without a trailing newline.
 
 ## Assignment 6 comparison questions
 

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-23",
+  "updated_on": "2026-11-28",
   "language": "English",
-  "project_path": "D:\\System_Engineering_OML\\sierra-method-Assignments",
-  "current_task": "Complete official Week 6 Assignment 6 and begin the Week 6 component of cumulative Project 4 from the clean Week 5 baseline.",
-  "latest_user_request": "Proceed with Week 6 using the completed Weeks 1-5 work and the AbdallaShaker sierra-method fork.",
+  "project_path": "D:\\System_Engineering_OML\\sierra-method-Assignments-New",
+  "current_task": "Complete only official Week 6 Assignment 6; keep Project 4 outside the submission package.",
+  "latest_user_request": "Keep Assignment 6 with the cumulative Weeks 2-5 repository, simplify the Week 6 folder, rename the worktree to sierra-method-Assignments-New, and prepare it for a later GitHub push.",
   "user_preferences": [
     "Keep a JSON chat memory file inside the project folder and update it during future work.",
     "Create project artifacts in English."
   ],
   "official_source": "https://github.com/modelware/sie-502/blob/main/instructions/Week6.md",
-  "status": "Tasks 1-4 complete and Task 5 experiment executed. Two valid shape-grounded status ports remain; the deliberate ownerless Port failed SHACL validation, was removed through MCP, and final validation and reasoning pass.",
+  "status": "The cumulative repository is now at D:\\System_Engineering_OML\\sierra-method-Assignments-New. Week 6 has a simplified README-led structure, Project 4 remains archived separately, and final student sign-off, commit, and push remain.",
   "known_facts": [
     "The repository contains completed Week 5 analysis artifacts.",
     "Official Week 6 includes Assignment 6 for Fire Force and a separate cumulative Project 4 Week 6 component.",
@@ -26,19 +26,20 @@
     "The Week 6 design is docs/superpowers/specs/2026-11-23-week6-agent-experiment-design.md.",
     "The user approved the Week 6 design on 2026-11-23.",
     "The implementation plan is docs/superpowers/plans/2026-11-23-week6-agent-experiment.md."
-    ,"Project 4 disposable-round evidence will be preserved outside the cleaned experiment worktree in .week6-evidence/project4, and its branch will commit only the Round 4 skill adjustment."
     ,"Assignment 6 worktree: D:\\System_Engineering_OML\\sierra-method-Assignments-worktrees\\week6-assignment6 at planning commit a3f89fa."
     ,"Project 4 worktree: D:\\System_Engineering_OML\\sierra-method-Assignments-worktrees\\project4-week6 at baseline commit 23d5916."
     ,"The latest OML CLI 0.26.8 was installed. The initial version check raced npm extraction; after completion, the CLI and global dependency tree verified successfully."
     ,"OML CLI gates require the language server. With oml start active in the Assignment 6 worktree, lint checked 41 files, validation scanned 30 SHACL targets, and reasoning processed 36 ontology files successfully."
     ,"The frozen Assignment 6 questions cover connection conformance, unconnected owned/directed ports, and orphan ports."
-    ,"The frozen Project 4 prompt set contains three read prompts and three write prompts with SHA-256 hashes. Live shape discovery refined W3 before any write round: it creates a direction-valid port without an owner so SHACL validation exercises the InterfacePortShape exactly-one-owner constraint."
     ,"The live oml_workspace result identified the Assignment 6 worktree and five ontology roots; workspace.png shows the result open in VS Code."
     ,"Assignment 6 comparison finding: manual reading and a direct MCP endpoint query identify two direction violations, while the original Week 5 combined UNION/BIND conformance query incorrectly returns zero. Its separated branches return one source violation, one target violation, and no missing-item violation."
     ,"Live shape discovery returned InterfacePortShape but no Connection shape. Before the first write, W1 and W2 were therefore refined to create shape-grounded CameraDataInterface.Status_Out and PayloadProcessor.CameraStatus_In ports; no Connection predicates will be invented."
     ,"Assignment 6 fresh MCP session completed: W1 needed one rolled-back retry because dc:description is an annotation; W2 succeeded in one atomic call; W3 passed lint, failed SHACL validation with one error, remained OWL-consistent, and was removed through MCP."
     ,"The retained model diff contains only CameraDataInterface.Status_Out and PayloadProcessor.CameraStatus_In with owners, valid directions, and descriptions."
-    ,"Project 4 uses a separate capability-neutral prompt set in coursework/week6/PROJECT4_PROMPT_SET.md so Round 1 is not biased by instructions that explicitly name MCP. All rounds use the same six hashes."
+    ,"Project 4 material was removed from the Week 6 Assignment package and copied to D:\\System_Engineering_OML\\Project4_Week6_Archive for later use."
+    ,"Fresh authentic Assignment 6 write and read-only comparison streams were captured on 2026-11-27."
+    ,"Final independent CLI gates pass: lint 41 files, SHACL validation 30 targets, and OWL reasoning 36 ontology files."
+    ,"The final Assignment 6 report is coursework/week6/ASSIGNMENT6_REPORT.md and the course-platform handoff text is coursework/week6/SUBMISSION.md."
   ],
   "assignment_6_requirements": {
     "setup": [
@@ -52,7 +53,7 @@
     "task_4": "Confirm final validation and reasoning pass, inspect the actual Git diff, commit only reviewed changes, and push to the selected sierra-method fork.",
     "submission": "Fork URL, actual commit hash, genuine workspace screenshot, A/B/C comparison, skill observations, and complete unedited chat log."
   },
-  "project_4_week_6_distinction": "A separate cumulative Weeks 6-8 experiment requires three fresh-chat rounds using identical 3 read and 3 write questions: no MCP/skills, MCP only, then MCP plus both skills. Save complete logs and Git screenshots, revert between rounds, analyze and adjust the skill in round 4, and commit only that adjusted skill. It is not a separate Week 6 project submission.",
+  "project_4_week_6_distinction": "Project 4 is a separate later task and is excluded from Assignment 6. Its preserved material is stored at D:\\System_Engineering_OML\\Project4_Week6_Archive.",
   "integrity_rules": [
     "Preserve full, actual chat transcripts rather than reconstructed summaries.",
     "Use genuine screenshots for required UI evidence.",
@@ -60,13 +61,11 @@
     "Keep the three experiment rounds isolated and revert only after checking Git status and saving logs/screenshots."
   ],
   "next_actions": [
-    "Obtain approval for the written Week 6 implementation plan and execution method.",
-    "Create a safe Week 6 starting point from origin/main commit 23d5916 without pushing or losing the rejected commit history.",
-    "Install or repair the OML CLI and verify or update the extension before the real experiment.",
-    "Use three existing Week 5 questions: connection conformance, unconnected owned/directed ports, and orphan ports.",
-    "Run Assignment 6 as a new real MCP session and preserve the full transcript and genuine screenshots.",
-    "Decide separately whether to begin the cumulative Project 4 Week 6 controlled experiment.",
-    "Update this memory file after every material decision and completed evidence."
+    "Ask the student to independently answer and declare the three unaided questions.",
+    "Finish the authentic read-only MCP comparison capture and verify its event stream.",
+    "Repeat the independent third-eye review against official Assignment 6 requirements.",
+    "Commit and push only the week6-assignment6 branch after all evidence is reviewed.",
+    "Provide the pushed commit hash and exact course-platform submission text to the user."
   ]
 }
 

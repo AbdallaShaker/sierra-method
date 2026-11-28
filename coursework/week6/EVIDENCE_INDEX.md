@@ -18,25 +18,20 @@
 | Unaided answers | `coursework/week6/assignment6/UNAIDED_ANSWERS.md` |
 | Week 5 query results | `coursework/week6/assignment6/QUERY_RESULTS.md` |
 | A/B/C comparison | `coursework/week6/assignment6/COMPARISON.md` |
-| Complete actual agent transcript | `coursework/week6/assignment6/AGENT_CHAT_LOG.md` |
+| Exact write-exercise input | `coursework/week6/assignment6/ASSIGNMENT_AGENT_INPUT.md` |
+| Complete actual write-exercise stream | `coursework/week6/assignment6/AGENT_CHAT_LOG.jsonl` |
+| Write-exercise final answer | `coursework/week6/assignment6/AGENT_LAST_MESSAGE.md` |
+| Exact comparison-agent input | `coursework/week6/assignment6/COMPARISON_AGENT_INPUT.md` |
+| Complete comparison-agent stream | `coursework/week6/assignment6/COMPARISON_AGENT_CHAT_LOG.jsonl` |
+| Comparison-agent final answer | `coursework/week6/assignment6/COMPARISON_AGENT_LAST_MESSAGE.md` |
 | Skill-following observations | `coursework/week6/assignment6/SKILL_OBSERVATIONS.md` |
-| Pre-review Git diff | `coursework/week6/assignment6/evidence/pre-review.diff` |
 | Reviewed final Git diff | `coursework/week6/assignment6/evidence/final.diff` |
 | Assignment report | `coursework/week6/ASSIGNMENT6_REPORT.md` |
 | Submission information | `coursework/week6/SUBMISSION.md` |
 
-## Project 4 Week 6 component
+## Scope boundary
 
-Disposable-round evidence is preserved outside the cleaned Project 4 worktree:
-
-`D:\System_Engineering_OML\sierra-method-Assignments\.week6-evidence\project4\`
-
-Each of rounds 1-3 must contain the complete chat log, Git status, Git diff,
-and a genuine screenshot. Round 4 must contain the comparison, full rerun log,
-report, and the commit hash of the adjusted skill. The evidence vault is not a
-substitute for the cumulative Project 4 submission in Week 8.
-
-The capability-neutral controlled prompts and hashes are recorded in
-`coursework/week6/PROJECT4_PROMPT_SET.md` and copied into the evidence vault as
-`PROMPT_SET.md`.
+Project 4 evidence is not part of this Week 6 Assignment package. It is
+preserved separately at `D:\System_Engineering_OML\Project4_Week6_Archive` for
+later use.
 
