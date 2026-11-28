@@ -1,53 +1,72 @@
 # Assignment 6 — Three-Way Answer Comparison
 
+Three Week 5 questions were answered three ways, all against the Week 5 baseline
+model (before the Assignment 6 writes):
+
+- **A — unaided:** the student's manual reading of `connections.oml`
+  ([`UNAIDED_ANSWERS.md`](UNAIDED_ANSWERS.md), including the student's
+  declaration of how the answers were prepared).
+- **B — source-grounded agent:** a fresh read-only Codex session with the OML
+  MCP server and the `oml-mcp` skill
+  ([input](runs/B_input.txt), [raw log](runs/B.jsonl), [answer](runs/B_last.md)).
+- **C — the student's Week 5 SPARQL queries**, run verbatim
+  ([`QUERY_RESULTS.md`](QUERY_RESULTS.md), [raw log](runs/C.jsonl)).
+
 ## Summary
 
-| Question | A: unaided | B: source-grounded MCP agent | C: original Week 5 query | Finding |
+| Question | A: unaided | B: MCP agent | C: Week 5 query | Agreement |
 | --- | --- | --- | --- | --- |
-| Connection conformance | Draft: two direction violations; student sign-off pending | Two direction violations | Zero violations | B proves two violations; C is incorrect because the combined query masks two branch results. |
-| Unconnected owned/directed ports | Draft: four ports; student sign-off pending | Four ports | Four ports | B and C agree exactly. |
-| Ports missing owners | Draft: none; student sign-off pending | None | None | B and C agree. |
+| Q1 — Connections lacking an output source, input target, or transferred item | 2 direction violations, no missing items | 2 direction violations, no missing items | **0 rows** | A = B. C is wrong. |
+| Q2 — Owned, directed ports not used by any connection | 4 ports | 4 ports | 4 ports | All agree. |
+| Q3 — Ports with no owner | None (3 `portOf` + 17 `hasPort` = 20 ports) | None (20 ports, each with one owner) | 0 rows | All agree. |
 
 ## Q1 — Connection conformance
 
-The draft and the MCP-grounded endpoint query agree that two connections
-are nonconformant:
+- **A** found `Conn_FireSatCmd_to_Platform`, whose source `FireSat.Command_In` is
+  declared `"In"`, and `Conn_Platform_to_FireSatTelem`, whose target
+  `FireSat.Telemetry_Out` is declared `"Out"`. All nine connections have a
+  `component:transfers` item.
+- **B** returned the same two connections with the same port directions and
+  confirmed that all nine connections have a source, a target, and a
+  transferred item (`runs/B.jsonl`, SPARQL results on lines 16–18).
+- **C** returned zero rows.
 
-- `Conn_FireSatCmd_to_Platform` uses an `In` port as its source.
-- `Conn_Platform_to_FireSatTelem` uses an `Out` port as its target.
+**Which is right:** A and B. The Week 5 query is defective. When its branches
+are run on their own, or when `?Connection` is bound inside each UNION branch,
+it returns exactly the same two violations (C1a, C1b, C1d in
+[`QUERY_RESULTS.md`](QUERY_RESULTS.md)). The zero result came from SPARQL
+evaluating each UNION branch before `?Connection` was bound. It was not a clean
+model.
 
-The original Week 5 conformance query returns zero rows. That answer is not
-supported by the endpoint data. Each of its three branches was executed
-separately: the source and target branches each return one violation, while the
-missing-item branch correctly returns none. The combined query therefore needs a
-Module 5 analysis fix. The correct engineering answer is two violations.
+## Q2 — Unconnected owned and directed ports
 
-## Q2 — Near-miss ports
+All three methods return the same four ports:
 
-The draft and both executed methods return the same four ports:
+| Port | Owner | Direction |
+| --- | --- | --- |
+| `DetectorArray.Image_Out` | `DetectorArray` | Out |
+| `Propulsion.Command_In` | `PropulsionSegment` | In |
+| `ReadoutElectronics.Image_In` | `ReadoutElectronics` | In |
+| `ReadoutElectronics.Image_Out` | `ReadoutElectronics` | Out |
 
-1. `DetectorArray.Image_Out`
-2. `Propulsion.Command_In`
-3. `ReadoutElectronics.Image_In`
-4. `ReadoutElectronics.Image_Out`
+B additionally checked that each port has exactly one distinct owner and one
+direction, which the Week 5 query does not test. The answer did not change.
 
-The exact agreement supports both the manual reading and the Week 5 near-miss
-query.
+## Q3 — Ports without an owner
 
-## Q3 — Orphan ports
-
-The draft and both executed methods find no port without an owner. The MCP inspection also confirms
-that `hasPort` reverses to `portOf`, so ownership asserted from a component is
-visible to the orphan query.
+All three methods find none. A counted 3 ports owned through `portOf` and 17
+through the inverse `hasPort`, covering all 20 ports. B and C query only
+`component:portOf`. They still see ports declared through `hasPort` because the
+vocabulary defines `hasPort` as `owl:inverseOf` `portOf`, so the inverse
+ownership is inferred.
 
 ## Accuracy conclusion
 
-The source-grounded MCP route was most useful where methods disagreed: it exposed
-the actual endpoint directions and enabled smaller diagnostic queries. The
-exercise also demonstrates why an empty dashboard result must be tested rather
-than automatically interpreted as a clean model.
-
-Method A remains formally incomplete until the student supplies the declaration
-in `UNAIDED_ANSWERS.md`; this document intentionally does not invent that
-authorship.
-
+- The manual reading and the agent agreed on all three questions.
+- The Week 5 query was wrong on Q1, and wrong in the most misleading way: an
+  empty result that looks like a clean model.
+- B was most useful exactly there. It returned each connection's actual endpoint
+  directions instead of a yes/no filter, which made the disagreement visible.
+- Small diagnostic queries (C1a–C1d) then located the defect in the query rather
+  than in the model.
+- Lesson: an empty analysis result should be tested before it is trusted.

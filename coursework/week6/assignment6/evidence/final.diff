@@ -1,5 +1,5 @@
 diff --git a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml
-index 32957c4..b753afb 100644
+index 32957c4..ad2e84d 100644
 --- a/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml
 +++ b/src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml
 @@ -224,4 +224,16 @@ description <https://fireforce6.github.io/mission-control/system-analysis/connec
@@ -9,14 +9,13 @@ index 32957c4..b753afb 100644
 +
 +    @dc:description "Publishes camera interface health and status telemetry."
 +    instance CameraDataInterface.Status_Out : component:Port [
-+        component:portOf components:CameraDataInterface
 +        component:direction "Out"
++        component:portOf components:CameraDataInterface
 +    ]
 +
 +    @dc:description "Receives camera interface health and status telemetry."
 +    instance PayloadProcessor.CameraStatus_In : component:Port [
-+        component:portOf components:PayloadProcessor
 +        component:direction "In"
++        component:portOf components:PayloadProcessor
 +    ]
  }
-

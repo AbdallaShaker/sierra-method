@@ -1,90 +1,65 @@
-# Assignment 6 — Week 5 Query Results
+# Assignment 6 — Method C: Week 5 SPARQL Query Results
 
-All queries were executed through the live `@oml/mcp` `oml_sparql` tool with
+All queries were executed on 2026-11-28 against the Week 5 baseline model
+(before the Assignment 6 writes) by a read-only Codex session that was told to
+run each query **verbatim**, once, through the OML MCP `oml_sparql` tool with
 context `https://fireforce6.github.io/mission-control/bundle`.
 
-## Q1 — Original Week 5 conformance query
+- Exact input: [`runs/C_input.txt`](runs/C_input.txt)
+- Raw event stream: [`runs/C.jsonl`](runs/C.jsonl) (query calls on lines 14–26)
+- Session's final answer: [`runs/C_last.md`](runs/C_last.md)
 
-Source: `src/method/md/www.modelware.io/sierra/system-analysis/interface-analysis.md`
+Each query string in the log was checked against the input file and matches it
+exactly. Every result reported `truncated: false`.
 
-The original query combines three `FILTER NOT EXISTS` branches with `UNION` and
-uses `BIND` to label the issue.
+Queries C1, C2, and C3 are the original Week 5 queries from
+[`interface-analysis.md`](../../../src/method/md/www.modelware.io/sierra/system-analysis/interface-analysis.md).
+C1a–C1d are diagnostic queries added in Week 6 to explain C1.
 
-```json
-{"kind":"select","prefixes":{},"items":[],"total":0,"truncated":false}
+| Query | Purpose | Total | Rows |
+| --- | --- | --- | --- |
+| C1 | Original Week 5 conformance query (UNION + BIND) | **0** | — |
+| C1a | Source branch on its own | 1 | `Conn_FireSatCmd_to_Platform` |
+| C1b | Target branch on its own | 1 | `Conn_Platform_to_FireSatTelem` |
+| C1c | Transferred-item branch on its own | 0 | — |
+| C1d | C1 with `?Connection` bound inside each branch | **2** | `Conn_FireSatCmd_to_Platform` — Missing output source; `Conn_Platform_to_FireSatTelem` — Missing input target |
+| C2 | Original Week 5 near-miss query | 4 | see below |
+| C3 | Original Week 5 orphan-port query | 0 | — |
+
+C2 rows:
+
+| Port | Owner | Direction |
+| --- | --- | --- |
+| `connections:DetectorArray.Image_Out` | `components:DetectorArray` | Out |
+| `connections:Propulsion.Command_In` | `components:PropulsionSegment` | In |
+| `connections:ReadoutElectronics.Image_In` | `components:ReadoutElectronics` | In |
+| `connections:ReadoutElectronics.Image_Out` | `components:ReadoutElectronics` | Out |
+
+## Why the original conformance query returns zero
+
+The Week 5 query binds `?Connection` in the outer group and then places each
+`FILTER NOT EXISTS` inside its own UNION sub-group:
+
+```sparql
+?Connection a c:Connection .
+{ FILTER NOT EXISTS { ?Connection oml:hasSource/c:direction "Out" }
+  BIND("Missing output source" AS ?Issue) }
+UNION ...
 ```
 
-### Diagnostic queries
+SPARQL evaluates each `{ … }` sub-group on its own before joining it with the
+outer pattern. Inside a branch, `?Connection` is not bound yet, so
+`FILTER NOT EXISTS { ?Connection oml:hasSource/c:direction "Out" }` asks
+whether *any* connection has an `Out` source. Some do, so the filter is false
+and every branch is empty; the join with the outer pattern then yields zero
+rows.
 
-A direct endpoint query returned two direction violations:
+The evidence for this explanation is in the log:
 
-```json
-{
-  "items": [
-    {
-      "Connection": "connections:Conn_FireSatCmd_to_Platform",
-      "SourceDirection": "In",
-      "TargetDirection": "In",
-      "Item": "connections:CommandSignal"
-    },
-    {
-      "Connection": "connections:Conn_Platform_to_FireSatTelem",
-      "SourceDirection": "Out",
-      "TargetDirection": "Out",
-      "Item": "connections:TelemetrySignal"
-    }
-  ],
-  "total": 2,
-  "truncated": false
-}
-```
+- each branch returns its violation when run as a complete query with
+  `?Connection` bound (C1a, C1b);
+- moving `?Connection a c:Connection` inside every branch (C1d), with no other
+  change, returns exactly the two violations.
 
-Running the original branches separately confirmed:
-
-- Missing output source: `Conn_FireSatCmd_to_Platform` (`total: 1`)
-- Missing input target: `Conn_Platform_to_FireSatTelem` (`total: 1`)
-- Missing transferred item: no results (`total: 0`)
-
-This proves that the zero-row original result is a defect in the combined Week 5
-query formulation or its evaluation, not evidence that all connections conform.
-
-## Q2 — Original Week 5 near-miss query
-
-```json
-{
-  "items": [
-    {
-      "Port": "connections:DetectorArray.Image_Out",
-      "Owner": "components:DetectorArray",
-      "Direction": "Out"
-    },
-    {
-      "Port": "connections:Propulsion.Command_In",
-      "Owner": "components:PropulsionSegment",
-      "Direction": "In"
-    },
-    {
-      "Port": "connections:ReadoutElectronics.Image_In",
-      "Owner": "components:ReadoutElectronics",
-      "Direction": "In"
-    },
-    {
-      "Port": "connections:ReadoutElectronics.Image_Out",
-      "Owner": "components:ReadoutElectronics",
-      "Direction": "Out"
-    }
-  ],
-  "total": 4,
-  "truncated": false
-}
-```
-
-## Q3 — Original Week 5 orphan query
-
-```json
-{"kind":"select","prefixes":{},"items":[],"total":0,"truncated":false}
-```
-
-The empty result means every port has an owner through `component:portOf`,
-including ownership inferred from the inverse `component:hasPort` relation.
-
+The zero from C1 is therefore a query defect, not evidence of a clean model. C1d
+is the corrected form of the Week 5 query.

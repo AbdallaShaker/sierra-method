@@ -1,10 +1,8 @@
-okoOML MCP tool: oml_workspace
-MCP server: @oml/mcp 0.26.8
-Protocol: 2024-11-05
-isError: false
+OML MCP tool: oml_workspace
+Result: success (isError: false)
 
 workspaceUri:
-file:///D:/System_Engineering_OML/sierra-method-Assignments-worktrees/week6-assignment6
+file:///d:/System_Engineering_OML/sierra-method-Assignments-New
 
 roots:
 - http://opencaesar.io/diagram
@@ -13,6 +11,10 @@ roots:
 - https://fireforce6.github.io/mission-control/bundle
 - https://fireforce6.github.io/mission-control/codegen/configs
 
-Raw tool result:
-{"workspaceUri":"file:///D:/System_Engineering_OML/sierra-method-Assignments-worktrees/week6-assignment6","roots":["http://opencaesar.io/diagram","http://opencaesar.io/oml","http://www.w3.org/2003/11/swrlb","https://fireforce6.github.io/mission-control/bundle","https://fireforce6.github.io/mission-control/codegen/configs"]}
+Raw tool result (identical in all three Codex runs and in the screenshot call):
+{"workspaceUri":"file:///d:/System_Engineering_OML/sierra-method-Assignments-New","roots":["http://opencaesar.io/diagram","http://opencaesar.io/oml","http://www.w3.org/2003/11/swrlb","https://fireforce6.github.io/mission-control/bundle","https://fireforce6.github.io/mission-control/codegen/configs"]}
 
+Sources:
+- runs/W.jsonl line 7, runs/B.jsonl line 8, runs/C.jsonl line 12 (Codex sessions)
+- screenshots/workspace.png: the same call made from the Claude Code panel in
+  VS Code on 2026-11-28, showing the live tool call and its returned roots

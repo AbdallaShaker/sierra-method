@@ -1,8 +1,9 @@
 # Week 6 Frozen Prompt Set
 
-This is the exact Assignment 6 prompt set used in the completed Fire Force agent
-session. Project 4 is outside this package. Hashes are SHA-256 over UTF-8 prompt
-text without a trailing newline.
+This is the exact Assignment 6 prompt set. The complete inputs actually sent to
+the agent are in [`assignment6/runs/`](assignment6/runs/): `B_input.txt` (Q1–Q3
+to the agent), `C_input.txt` (Week 5 queries), and `W_input.txt` (R1, R2,
+W1–W3). Hashes are SHA-256 over UTF-8 prompt text without a trailing newline.
 
 ## Assignment 6 comparison questions
 
@@ -29,9 +30,9 @@ MCP agent, and the existing Week 5 SPARQL query.
 
 ## Assignment 6 read and write prompts
 
-Assignment 6 uses R1 and R2 as its required read prompts and W1-W3 as its three
-write prompts. R3 was retained during protocol design but was not required for
-the completed Assignment 6 session.
+Assignment 6 used R1 and R2 as its read prompts and W1-W3 as its three write
+prompts, all sent in one session (`assignment6/runs/W_input.txt`). R3 was
+drafted during protocol design but was not sent.
 
 ### R1 — Direct containment
 

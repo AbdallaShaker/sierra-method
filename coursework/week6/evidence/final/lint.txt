@@ -1,3 +1,6 @@
-lint: 41 OML file(s) checked. [1.3s]
-exit_code=0
+Command: oml lint
+Working directory: D:\System_Engineering_OML\sierra-method-Assignments-New
+Recorded: 2026-11-28 16:10:43 +0200
 
+lint: 41 OML file(s) checked. [1ms]
+exit_code=0

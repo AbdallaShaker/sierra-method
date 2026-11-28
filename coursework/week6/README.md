@@ -1,38 +1,40 @@
 # Week 6 — Assignment 6
 
-This folder contains the final Week 6 Assignment 6 submission only. Project 4
-is a separate task and is not included here.
+This folder contains the Week 6 Assignment 6 submission only. Project 4 is a
+separate task and is not included here.
 
 ## Start here
 
-For presentation and review, open these files in order:
-
-1. [`ASSIGNMENT6_REPORT.md`](ASSIGNMENT6_REPORT.md) — complete assignment story,
-   results, model changes, and reflection.
-2. [`assignment6/UNAIDED_ANSWERS.md`](assignment6/UNAIDED_ANSWERS.md) — the
-   student's own answers to the three Week 5 questions. The declaration must be
-   completed by the student.
-3. [`assignment6/COMPARISON.md`](assignment6/COMPARISON.md) — comparison of the
-   unaided, MCP-agent, and SPARQL-query answers.
-4. [`assignment6/SKILL_OBSERVATIONS.md`](assignment6/SKILL_OBSERVATIONS.md) —
-   evaluation of the agent's OML MCP workflow.
-5. [`assignment6/screenshots/workspace.png`](assignment6/screenshots/workspace.png)
-   — genuine evidence of the connected OML workspace.
+1. [`ASSIGNMENT6_REPORT.md`](ASSIGNMENT6_REPORT.md): the full report, covering
+   Tasks 1–4 and the reflection.
+2. [`assignment6/screenshots/workspace.png`](assignment6/screenshots/workspace.png):
+   screen capture of the successful `oml_workspace` call.
+3. [`assignment6/COMPARISON.md`](assignment6/COMPARISON.md): the A/B/C answer
+   comparison. Its sources:
+   - [`UNAIDED_ANSWERS.md`](assignment6/UNAIDED_ANSWERS.md) (A)
+   - [`runs/B.jsonl`](assignment6/runs/B.jsonl) (B)
+   - [`QUERY_RESULTS.md`](assignment6/QUERY_RESULTS.md) (C)
+4. [`assignment6/SKILL_OBSERVATIONS.md`](assignment6/SKILL_OBSERVATIONS.md):
+   how well the agent followed the `oml-mcp` skill.
+5. [`assignment6/runs/W.jsonl`](assignment6/runs/W.jsonl): the complete chat log
+   of the read and write session. Its input is
+   [`W_input.txt`](assignment6/runs/W_input.txt) and its final answer is
+   [`W_last.md`](assignment6/runs/W_last.md).
 
 ## Supporting evidence
 
-- `assignment6/AGENT_CHAT_LOG.jsonl` — authentic write-exercise process stream.
-- `assignment6/COMPARISON_AGENT_CHAT_LOG.jsonl` — authentic read-only comparison
-  process stream.
-- `assignment6/QUERY_RESULTS.md` — Week 5 SPARQL results and query diagnosis.
-- `assignment6/evidence/final.diff` — reviewed model change.
-- `evidence/final/` — final lint, SHACL validation, OWL reasoning, and repository
-  checks.
-- `PROMPT_SET.md` — exact read and write prompts.
-- `SUBMISSION.md` — course-platform submission information.
+- `assignment6/runs/`: exact inputs, raw Codex event streams, and final answers
+  for all three agent sessions (B, C, W). `run.cmd` is the launcher.
+- `assignment6/workspace-roots.txt`: the returned workspace roots.
+- `assignment6/evidence/final.diff`: the reviewed model change.
+- `evidence/baseline/`, `evidence/final/`: lint, SHACL validation, and OWL
+  reasoning outputs before and after the change.
+- `environment.md`: tool versions and how the runs were executed.
+- `PROMPT_SET.md`: the frozen questions and prompts, with hashes.
+- `EVIDENCE_INDEX.md`, `DELIVERABLE_CHECKLIST.md`, `SUBMISSION.md`.
 
 ## Final model result
 
-The accepted model adds two camera-status ports. The deliberately invalid
-ownerless test port was rejected by SHACL validation and removed. Final lint,
-validation, and reasoning all pass.
+The accepted change adds two camera-status ports. The deliberately ownerless
+test port was rejected by SHACL validation and removed. The final lint,
+validation, and reasoning gates all pass.

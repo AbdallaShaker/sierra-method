@@ -1,0 +1,71 @@
+Read and follow .claude/skills/oml-mcp/SKILL.md, then successfully call oml_workspace. This is a read-only query run: do not modify any file or model statement, and do not write or change any query. Call oml_sparql once for each query below, in order, with context https://fireforce6.github.io/mission-control/bundle and the query text exactly as given. After all calls, report each query's label and its complete result rows and total.
+
+C1 - original Week 5 connection conformance query (src/method/md/www.modelware.io/sierra/system-analysis/interface-analysis.md):
+PREFIX c: <https://www.modelware.io/sierra/component#>
+PREFIX oml: <http://opencaesar.io/oml#>
+SELECT ?Connection ?Issue WHERE {
+  ?Connection a c:Connection .
+  { FILTER NOT EXISTS { ?Connection oml:hasSource/c:direction "Out" }
+    BIND("Missing output source" AS ?Issue) }
+  UNION
+  { FILTER NOT EXISTS { ?Connection oml:hasTarget/c:direction "In" }
+    BIND("Missing input target" AS ?Issue) }
+  UNION
+  { FILTER NOT EXISTS { ?Connection c:transfers ?item }
+    BIND("Missing transferred item" AS ?Issue) }
+} ORDER BY ?Connection ?Issue
+
+C1a - diagnostic: source branch run on its own:
+PREFIX c: <https://www.modelware.io/sierra/component#>
+PREFIX oml: <http://opencaesar.io/oml#>
+SELECT ?Connection WHERE {
+  ?Connection a c:Connection .
+  FILTER NOT EXISTS { ?Connection oml:hasSource/c:direction "Out" }
+} ORDER BY ?Connection
+
+C1b - diagnostic: target branch run on its own:
+PREFIX c: <https://www.modelware.io/sierra/component#>
+PREFIX oml: <http://opencaesar.io/oml#>
+SELECT ?Connection WHERE {
+  ?Connection a c:Connection .
+  FILTER NOT EXISTS { ?Connection oml:hasTarget/c:direction "In" }
+} ORDER BY ?Connection
+
+C1c - diagnostic: transferred-item branch run on its own:
+PREFIX c: <https://www.modelware.io/sierra/component#>
+SELECT ?Connection WHERE {
+  ?Connection a c:Connection .
+  FILTER NOT EXISTS { ?Connection c:transfers ?item }
+} ORDER BY ?Connection
+
+C1d - diagnostic: combined query with ?Connection bound inside each UNION branch:
+PREFIX c: <https://www.modelware.io/sierra/component#>
+PREFIX oml: <http://opencaesar.io/oml#>
+SELECT ?Connection ?Issue WHERE {
+  { ?Connection a c:Connection .
+    FILTER NOT EXISTS { ?Connection oml:hasSource/c:direction "Out" }
+    BIND("Missing output source" AS ?Issue) }
+  UNION
+  { ?Connection a c:Connection .
+    FILTER NOT EXISTS { ?Connection oml:hasTarget/c:direction "In" }
+    BIND("Missing input target" AS ?Issue) }
+  UNION
+  { ?Connection a c:Connection .
+    FILTER NOT EXISTS { ?Connection c:transfers ?item }
+    BIND("Missing transferred item" AS ?Issue) }
+} ORDER BY ?Connection ?Issue
+
+C2 - original Week 5 near-miss query:
+PREFIX c: <https://www.modelware.io/sierra/component#>
+PREFIX oml: <http://opencaesar.io/oml#>
+SELECT ?Port ?Owner ?Direction WHERE {
+  ?Port a c:Port ; c:portOf ?Owner ; c:direction ?Direction .
+  FILTER NOT EXISTS { ?link oml:hasSource|oml:hasTarget ?Port }
+} ORDER BY ?Owner ?Port
+
+C3 - original Week 5 orphan-port query:
+PREFIX c: <https://www.modelware.io/sierra/component#>
+SELECT ?Port WHERE {
+  ?Port a c:Port .
+  FILTER NOT EXISTS { ?Port c:portOf ?Owner }
+} ORDER BY ?Port

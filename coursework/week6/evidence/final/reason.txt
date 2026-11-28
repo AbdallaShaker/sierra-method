@@ -1,3 +1,6 @@
-reason: 36 ontology file(s) reasoned in build\owl (36 entailment artifact file(s) written) [6.6s]
-exit_code=0
+Command: oml reason
+Working directory: D:\System_Engineering_OML\sierra-method-Assignments-New
+Recorded: 2026-11-28 16:10:48 +0200
 
+reason: 36 ontology file(s) reasoned in build\owl (36 entailment artifact file(s) written) [3.4s]
+exit_code=0

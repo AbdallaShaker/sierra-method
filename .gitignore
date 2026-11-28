@@ -12,3 +12,6 @@ node_modules
 # Week 3 reasoning runs regenerate these OWL artifacts locally. The concise
 # command outputs and source diffs remain versionable evidence.
 coursework/evidence/week3/**/owl/
+
+# Local assistant memory file (kept on disk, not part of submissions)
+CHAT_MEMORY.json

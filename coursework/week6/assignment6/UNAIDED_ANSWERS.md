@@ -1,47 +1,42 @@
-# Assignment 6 — Unaided Answer Worksheet
+# Assignment 6 — Unaided Answers (Method A)
 
-**Student completion required.** The text below was prepared as a draft during
-the assignment workflow; it must not be represented as the student's unaided
-work. The student must replace or independently confirm each answer and add the
-declaration at the end in their own words.
+Written by the student from a manual reading of
+`src/model/oml/fireforce6.github.io/mission-control/system-analysis/connections.oml`.
+Line numbers refer to that file.
 
-## Q1 — Connection conformance
+## Q1 – Connection Direction and Transferred Items
 
-I expect two nonconformant connections:
+After reviewing the connections.oml file, I found two connections with incorrect port directions:
 
-1. `Conn_FireSatCmd_to_Platform` starts at `FireSat.Command_In`, whose direction
-   is `In`, so it does not have an output source.
-2. `Conn_Platform_to_FireSatTelem` ends at `FireSat.Telemetry_Out`, whose
-   direction is `Out`, so it does not have an input target.
+- Conn_FireSatCmd_to_Platform (line 85): The source is FireSat.Command_In (line 86). However, this port is defined as In on line 14, while the source port should be Out.
+- Conn_Platform_to_FireSatTelem (line 109): The destination is FireSat.Telemetry_Out (line 111). This port is defined as Out on line 19, while the destination port should be In.
 
-Every connection appears to declare a transferred item, so I do not expect a
-missing-item violation.
+I also checked all nine connections and found that each connection includes a component:transfers statement. Therefore, there are no connections with missing transferred items.
 
-## Q2 — Near-miss ports
+## Q2 – Unconnected Ports
 
-I expect four owned and directed ports to be unconnected:
+I identified four ports that are defined in the model but are not used in any of the nine connections.
 
-- `DetectorArray.Image_Out` — owner `DetectorArray`, direction `Out`
-- `Propulsion.Command_In` — owner `PropulsionSegment`, direction `In`
-- `ReadoutElectronics.Image_In` — owner `ReadoutElectronics`, direction `In`
-- `ReadoutElectronics.Image_Out` — owner `ReadoutElectronics`, direction `Out`
+| Port name | Definition lines | Port ownership | Direction |
+| --- | --- | --- | --- |
+| DetectorArray.Image_Out | 207–211 | portOf DetectorArray (210) | Out (211) |
+| ReadoutElectronics.Image_Out | 221–225 | portOf ReadoutElectronics (224) | Out (225) |
+| ReadoutElectronics.Image_In | 214–218 | portOf ReadoutElectronics (217) | In (218) |
+| Propulsion.Command_In | 69–71 | Owned by PropulsionSegment using hasPort (65) | In (71) |
 
-## Q3 — Orphan ports
+I searched for each of these four ports within the connection definitions. None of them appeared in a from or to statement. Therefore, these four ports are currently unconnected.
 
-I expect no orphan ports. Ports are owned either through the component's
-`hasPort` relation, whose reverse is `portOf`, or through an explicit `portOf`
-statement.
+## Q3 – Port Ownership
 
-## Confidence and limitation
+I checked the ownership of all 20 ports and found that:
 
-The port-gap and orphan answers are high confidence because the relevant list
-is small. The conformance answer is a deliberate manual interpretation of the
-declared directions; inference or query scoping could cause the executable
-analysis to differ, which is exactly what the Assignment 6 comparison tests.
+- 3 ports are associated with their components using portOf (lines 210, 217, and 224).
+- 17 ports are associated with their components using hasPort.
+
+Therefore, all 20 ports have an owner, and there are no ports without component ownership.
+
+I excluded lines 228–238 from this analysis because they contain the two additional ports introduced in Assignment 6, which are outside the scope of Week 5.
 
 ## Student declaration
 
-Replace this line with your own declaration after answering independently:
-
-`PENDING — I independently answered Q1-Q3 before consulting the MCP and SPARQL results.`
-
+I had already seen the agent's results before preparing my answers. I then manually reviewed the connections.oml file to check the results. I also used an AI assistant to review my answers and identify some corrections, particularly the total number of connections (9 instead of 21) and the exclusion of the two ports added in Assignment 6. After that, I manually checked the relevant lines again.

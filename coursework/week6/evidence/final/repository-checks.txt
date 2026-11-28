@@ -1,26 +1,26 @@
-Final repository checks recorded on 2026-11-27.
+Final repository checks recorded 2026-11-28 16:14:31 +0200 in D:\System_Engineering_OML\sierra-method-Assignments-New
 
-CHAT_MEMORY.json parses: PASS
-Project4_Week6_Archive/CHAT_MEMORY.json parses: PASS
-CameraDataInterface.Status_Out occurrences: 1
-PayloadProcessor.CameraStatus_In occurrences: 1
-PayloadProcessor.Orphan_Test occurrences: 0
-Project 4 folder inside coursework/week6: absent
-Project 4 prompt inside coursework/week6: absent
-Required Assignment 6 files missing: 0
-Authentic write stream: 57 JSON events plus 12 preserved process-diagnostic preamble lines
-Authentic comparison stream: 34 JSON events, 0 non-JSON lines
-Comparison MCP calls completed: 9
-Comparison model update calls: 0
-Comparison turn completed: 1
-Comparison failed turns: 0
-Workspace screenshot: coursework/week6/assignment6/screenshots/workspace.png, 1536x864
-git diff --check: PASS (line-ending notices only)
+Model content (connections.oml):
+  CameraDataInterface.Status_Out occurrences: 1
+  PayloadProcessor.CameraStatus_In occurrences: 1
+  PayloadProcessor.Orphan_Test occurrences: 0
+  Files changed under src/ vs Week 5 baseline 23d5916: 1
 
-OML lint: PASS, 41 files
-SHACL validation: PASS, 30 targets
-OWL reasoning: PASS, 36 ontology files
+Agent logs (assignment6/runs):
+  B.jsonl: 22 JSON events, 0 non-JSON lines, 7 MCP calls (0 failed), turn completed: yes
+  C.jsonl: 28 JSON events, 0 non-JSON lines, 8 MCP calls (0 failed), turn completed: yes
+  W.jsonl: 51 JSON events, 0 non-JSON lines, 21 MCP calls (1 failed: the intended W3 oml_validate rejection), turn completed: yes
+  Logs reading the Project 4-modified skill text: 0
+  Logs whose workspace is this repository: 3 of 3
+  Logs referencing the project4-week6 worktree: 0
 
-Overall repository evidence checks: PASS, except the explicitly pending
-student-authored unaided answer declaration, final commit, and push.
+Scope:
+  Project 4 files tracked under coursework/week6: 0
+  CHAT_MEMORY.json tracked: no
 
+Screenshot: assignment6/screenshots/workspace.png (1917x1025)
+
+Gates on the final model (see lint.txt, validate.txt, reason.txt):
+  lint: 41 OML file(s) checked. [1ms]
+  validate: 30 SHACL target(s) scanned [177ms]
+  reason: 36 ontology file(s) reasoned in build\owl (36 entailment artifact file(s) written) [3.4s]
